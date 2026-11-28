@@ -10,6 +10,7 @@ import Project from "./project";
 import Contact from "./contact";
 import { ResumeModal } from "../component/ResumeModal";
 import { ScrollToTop } from "../component/ScrollToTop";
+import PortfolioChatbot from "../component/PortfolioChatbot";
 
 export default function Portfolio() {
   const [skillsRef, skillsInView] = useInView(0.1);
@@ -113,6 +114,9 @@ export default function Portfolio() {
 
       {/* Floating Back-To-Top Button with Scroll Progress */}
       <ScrollToTop />
+
+      {/* Portfolio AI assistant */}
+      <PortfolioChatbot />
     </div>
   );
 }
