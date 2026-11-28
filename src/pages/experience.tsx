@@ -1,63 +1,60 @@
 import React from "react";
-import { Briefcase, Calendar, MapPin, Building2, CheckCircle2, GraduationCap, Award, ExternalLink, ShieldCheck } from "lucide-react";
-import { WORK_EXPERIENCE, EDUCATION_AND_CERTS, BANKING_CLIENTS } from "../component/JSON";
+import { Building2, GraduationCap, Award } from "lucide-react";
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#060b17]/70 border-t border-white/5">
+    <section id="experience" className="py-24 relative overflow-hidden bg-[#09090b] border-t border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-xs text-[#00ff88] uppercase tracking-widest">
+            <span className="font-mono text-xs text-zinc-400 uppercase tracking-widest">
               03. Career Timeline
             </span>
-            <div className="h-[1px] w-12 bg-[#00ff88]/30" />
+            <div className="h-[1px] w-12 bg-zinc-800" />
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-tight">
-            Work History & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#00e5ff]">Impact</span>
+            Work History & <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-400">Impact</span>
           </h2>
-          <p className="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl font-light">
+          <p className="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl font-light">
             Proven track record designing scalable architectures and managing zero-downtime production deployments for high-volume banking institutions.
           </p>
         </div>
 
-        {/* 2-Column Layout: Left Sticky Profile/Education, Right Detailed Accomplishments */}
+        {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Current Role & Education Cards */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
             {/* Azlogics Current Role Card */}
-            <div className="p-6 rounded-2xl bg-[#0a1020] border border-[#00ff88]/30 shadow-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00ff88]/10 blur-2xl pointer-events-none rounded-full" />
-              
+            <div className="p-6 rounded-2xl bg-[#121215] border border-zinc-800 shadow-2xl relative overflow-hidden group">
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/40">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-zinc-800 text-zinc-200 border border-zinc-700">
                   CURRENT POSITION
                 </span>
-                <span className="text-xs font-mono text-slate-400">Sep 2022 – Present</span>
+                <span className="text-xs font-mono text-zinc-400">Sep 2022 – Present</span>
               </div>
 
               <h3 className="text-2xl font-extrabold font-heading text-white tracking-tight">
                 Full Stack Developer
               </h3>
 
-              <div className="mt-1 flex items-center gap-2 text-xs font-mono text-[#00e5ff]">
-                <Building2 className="w-3.5 h-3.5" />
+              <div className="mt-1 flex items-center gap-2 text-xs font-mono text-zinc-400">
+                <Building2 className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Azlogics Pvt. Ltd</span>
-                <span className="text-slate-500">•</span>
-                <span className="text-slate-400">Nagpur, India</span>
+                <span className="text-zinc-600">•</span>
+                <span>Nagpur, India</span>
               </div>
 
-              <p className="mt-4 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+              <p className="mt-4 text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">
                 Directing architecture and full-stack development for enterprise multi-bank KYC portals, dynamic workflow engines, and tax reporting systems.
               </p>
 
               {/* Technologies chip cloud */}
-              <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+              <div className="mt-5 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
                 {["React.js", "Node.js", "Express.js", "Oracle PL/SQL", "AWS S3", "Nginx", "PM2"].map((t) => (
                   <span
                     key={t}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/5"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800"
                   >
                     {t}
                   </span>
@@ -67,24 +64,24 @@ export const Experience: React.FC = () => {
 
             {/* Education & Certification Cards */}
             <div className="space-y-4">
-              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 mb-2">
-                  <GraduationCap className="w-3.5 h-3.5 text-[#00e5ff]" />
+              <div className="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                  <GraduationCap className="w-3.5 h-3.5 text-zinc-400" />
                   <span>EDUCATION</span>
                 </div>
                 <h4 className="text-sm font-bold text-white">Bachelor of Commerce (B.Com)</h4>
-                <p className="text-xs text-slate-400 mt-0.5">CMS College, Nagpur · RTMNU</p>
-                <div className="mt-2 text-[11px] font-mono text-slate-500">2019 – 2022</div>
+                <p className="text-xs text-zinc-400 mt-0.5">CMS College, Nagpur · RTMNU</p>
+                <div className="mt-2 text-[11px] font-mono text-zinc-500">2019 – 2022</div>
               </div>
 
-              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 mb-2">
-                  <Award className="w-3.5 h-3.5 text-[#00ff88]" />
+              <div className="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400 mb-2">
+                  <Award className="w-3.5 h-3.5 text-zinc-400" />
                   <span>CERTIFICATION</span>
                 </div>
                 <h4 className="text-sm font-bold text-white">Full Stack Web Development</h4>
-                <p className="text-xs text-slate-400 mt-0.5">Comprehensive React, Node.js & Database Engineering</p>
-                <div className="mt-2 text-[11px] font-mono text-slate-500">Certified 2022</div>
+                <p className="text-xs text-zinc-400 mt-0.5">Comprehensive React, Node.js & Database Engineering</p>
+                <div className="mt-2 text-[11px] font-mono text-zinc-500">Certified 2022</div>
               </div>
             </div>
           </div>
@@ -92,10 +89,10 @@ export const Experience: React.FC = () => {
           {/* Right Column: Detailed Architectural Accomplishments Timeline */}
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-mono text-xs text-[#00ff88] uppercase tracking-wider">
+              <h3 className="font-mono text-xs text-zinc-400 uppercase tracking-wider">
                 // Key Technical Accomplishments
               </h3>
-              <span className="text-[11px] font-mono text-slate-400">Azlogics · 2022–Present</span>
+              <span className="text-[11px] font-mono text-zinc-500">Azlogics · 2022–Present</span>
             </div>
 
             <div className="space-y-4">
@@ -133,24 +130,24 @@ export const Experience: React.FC = () => {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-xl bg-[#0a1020]/60 border border-white/5 hover:border-white/15 transition-all group"
+                  className="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-all group"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h4 className="text-sm sm:text-base font-bold font-heading text-white group-hover:text-[#00ff88] transition-colors">
+                    <h4 className="text-sm sm:text-base font-bold font-heading text-white group-hover:text-zinc-200 transition-colors">
                       {item.title}
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[#00e5ff] border border-white/5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
                       {item.badge}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed mb-3">
+                  <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mb-3">
                     {item.desc}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {item.tech.map((t) => (
                       <span
                         key={t}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/40 text-slate-400 border border-white/5"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800"
                       >
                         {t}
                       </span>
