@@ -1,62 +1,134 @@
-import { useState } from "react";
+import React, { useState } from "react";
+import { Layers, ArrowUpRight, CheckCircle2, ShieldCheck, Database, Server, Cpu } from "lucide-react";
+import { ProjectItem } from "./JSON";
 import { useInView } from "./hooks/useInView";
 
-function ProjectCard({ project, index }: any) {
-    const [ref, inView] = useInView(0.1);
-    const [hovered, setHovered] = useState(false);
-    return (
-        <div
-            ref={ref}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="projectCard"
-            style={{
-                background: hovered ? "#0d1f2d" : "#0a1628",
-                border: `1px solid ${hovered ? project.color : "#1e3a5f"}`,
-                borderRadius: "12px",
-                padding: "2rem",
-                transition: "all 0.4s ease",
-                transform: inView ? "translateY(0)" : "translateY(40px)",
-                opacity: inView ? 1 : 0,
-                transitionDelay: `${index * 120}ms`,
-                boxShadow: hovered ? `0 0 30px ${project.color}22` : "none",
-                cursor: "default",
-            }}
-        >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.75rem", flexWrap: "wrap", gap: "0.5rem" }}>
-                <div>
-                    <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "1.4rem", fontWeight: 800, color: "#f0f4f8", letterSpacing: "-0.02em" }}>{project.name}</h3>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: project.color, textTransform: "uppercase", letterSpacing: "0.08em" }}>{project.tag}</span>
-                </div>
-                <div style={{ width: "36px", height: "36px", borderRadius: "8px", background: `${project.color}22`, border: `1px solid ${project.color}44`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <span style={{ color: project.color, fontSize: "1rem" }}>⬡</span>
-                </div>
-            </div>
-            <p style={{ color: "#718096", fontSize: "0.875rem", lineHeight: "1.7", marginBottom: "1.25rem" }}>{project.description}</p>
-            <ul style={{ listStyle: "none", padding: 0, marginBottom: "1.5rem" }}>
-                {project.highlights.map((h, i) => (
-                    <li key={i} style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start", marginBottom: "0.45rem" }}>
-                        <span style={{ color: project.color, fontSize: "0.65rem", marginTop: "0.35rem", flexShrink: 0 }}>▶</span>
-                        <span style={{ color: "#8fa3b8", fontSize: "0.825rem", lineHeight: "1.6" }}>{h}</span>
-                    </li>
-                ))}
-            </ul>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                {project.stack.map((s) => (
-                    <span key={s} style={{
-                        background: `${project.color}11`,
-                        border: `1px solid ${project.color}33`,
-                        color: project.color,
-                        borderRadius: "4px",
-                        padding: "0.2rem 0.6rem",
-                        fontSize: "0.7rem",
-                        fontFamily: "'JetBrains Mono', monospace",
-                        letterSpacing: "0.04em",
-                    }}>{s}</span>
-                ))}
-            </div>
-        </div>
-    );
+interface ProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  onInspect: (project: ProjectItem) => void;
 }
 
-export { ProjectCard }
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onInspect }) => {
+  const [ref, inView] = useInView(0.1);
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-[#0a1020]/70 backdrop-blur-xl border transition-all duration-300 group"
+      style={{
+        borderColor: isHovered ? project.color : "rgba(255, 255, 255, 0.08)",
+        boxShadow: isHovered ? `0 12px 35px -10px ${project.color}30` : "none",
+        transform: inView ? "translateY(0)" : "translateY(30px)",
+        opacity: inView ? 1 : 0,
+        transition: `all 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100}ms`,
+      }}
+    >
+      <div>
+        {/* Top Badges */}
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2">
+            <span
+              className="text-[11px] font-mono px-2.5 py-0.5 rounded-full border"
+              style={{
+                color: project.color,
+                borderColor: `${project.color}40`,
+                background: `${project.color}15`,
+              }}
+            >
+              {project.category}
+            </span>
+            <span className="text-[11px] font-mono text-slate-400">
+              {project.status}
+            </span>
+          </div>
+
+          <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110"
+            style={{
+              background: `${project.color}15`,
+              border: `1px solid ${project.color}30`,
+              color: project.color,
+            }}
+          >
+            <Layers className="w-4 h-4" />
+          </div>
+        </div>
+
+        {/* Project Name & Tag */}
+        <h3 className="text-xl sm:text-2xl font-extrabold font-heading text-white group-hover:text-white transition-colors tracking-tight">
+          {project.name}
+        </h3>
+        <p className="text-xs font-mono mb-3" style={{ color: project.color }}>
+          {project.tag}
+        </p>
+
+        {/* Impact Metric Ribbon */}
+        <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/5 mb-4">
+          <span className="text-[11px] font-mono text-slate-400 block">Validated Impact</span>
+          <span className="text-xs font-semibold text-slate-200">{project.metric}</span>
+        </div>
+
+        {/* Description */}
+        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light mb-5">
+          {project.description}
+        </p>
+
+        {/* Highlights List */}
+        <div className="space-y-2 mb-6">
+          {project.highlights.map((h, i) => (
+            <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
+              <span className="text-sm leading-none mt-0.5" style={{ color: project.color }}>
+                ▹
+              </span>
+              <span className="leading-relaxed">{h}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Card Footer: Tech Stack & Architecture CTA */}
+      <div className="pt-4 border-t border-white/[0.06] space-y-4">
+        {/* Tech Stack Pills */}
+        <div className="flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#03050a] text-slate-300 border border-white/5"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* CTA Button */}
+        <button
+          onClick={() => onInspect(project)}
+          className="w-full py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-xs font-mono font-medium transition-all duration-200"
+          style={{
+            background: `${project.color}15`,
+            color: project.color,
+            border: `1px solid ${project.color}35`,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = project.color;
+            e.currentTarget.style.color = "#050811";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = `${project.color}15`;
+            e.currentTarget.style.color = project.color;
+          }}
+        >
+          <Cpu className="w-3.5 h-3.5" />
+          <span>Explore System Architecture</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ProjectCard;

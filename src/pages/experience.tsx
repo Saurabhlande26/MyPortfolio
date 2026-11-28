@@ -1,61 +1,169 @@
-import React from 'react'
+import React from "react";
+import { Briefcase, Calendar, MapPin, Building2, CheckCircle2, GraduationCap, Award, ExternalLink, ShieldCheck } from "lucide-react";
+import { WORK_EXPERIENCE, EDUCATION_AND_CERTS, BANKING_CLIENTS } from "../component/JSON";
 
-const Experience = () => {
-    return (
-        <section id="experience" className="grid-bg" style={{ padding: "6rem 2rem", background: "#060d1a" }}>
-            <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-                <div style={{ marginBottom: "3rem" }}>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", color: "#00ff88", letterSpacing: "0.1em", textTransform: "uppercase" }}>03. Experience</span>
-                    <h2 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#f0f4f8", letterSpacing: "-0.02em", marginTop: "0.5rem" }}>Work History</h2>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "4rem", alignItems: "start" }}>
-                    <div style={{ position: "sticky", top: "100px" }}>
-                        <div style={{ background: "#0a1628", border: "1px solid #00ff8833", borderRadius: "12px", padding: "2rem" }}>
-                            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "#00ff88", letterSpacing: "0.08em", marginBottom: "0.75rem" }}>CURRENT</div>
-                            <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#f0f4f8", marginBottom: "0.25rem" }}>Full Stack Developer</h3>
-                            <div style={{ color: "#00cfff", fontFamily: "'Inter', sans-serif", fontSize: "0.9rem", marginBottom: "0.25rem" }}>Azlogics Pvt. Ltd</div>
-                            <div style={{ color: "#4a5568", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", marginBottom: "1.5rem" }}>Sep 2022 – Present · Nagpur</div>
-                            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                                {["React.js", "Node.js", "AWS", "Oracle"].map(t => (
-                                    <span key={t} style={{ background: "#00ff8811", border: "1px solid #00ff8833", color: "#00ff88", borderRadius: "4px", padding: "0.15rem 0.5rem", fontSize: "0.68rem", fontFamily: "'JetBrains Mono', monospace" }}>{t}</span>
-                                ))}
-                            </div>
-                        </div>
-                        <div style={{ background: "#0a1628", border: "1px solid #1e3a5f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.25rem" }}>
-                            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "#4a5568", letterSpacing: "0.08em", marginBottom: "0.75rem" }}>EDUCATION</div>
-                            <h4 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#f0f4f8", marginBottom: "0.2rem" }}>Bachelor of Commerce</h4>
-                            <div style={{ color: "#718096", fontSize: "0.825rem", fontFamily: "'Inter', sans-serif" }}>CMS College, Nagpur</div>
-                            <div style={{ color: "#4a5568", fontSize: "0.75rem", fontFamily: "'JetBrains Mono', monospace", marginTop: "0.25rem" }}>RTMNU · 2019–2022</div>
-                        </div>
-                        <div style={{ background: "#0a1628", border: "1px solid #1e3a5f", borderRadius: "12px", padding: "1.5rem", marginTop: "1.25rem" }}>
-                            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "#4a5568", letterSpacing: "0.08em", marginBottom: "0.75rem" }}>CERTIFICATION</div>
-                            <h4 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#f0f4f8" }}>Web Development Certification</h4>
-                        </div>
-                    </div>
-                    <div>
-                        {[
-                            { title: "API Architecture & Security", desc: "Developed RESTful APIs using Node.js & Express.js with JWT authentication and Role-Based Access Control (RBAC). Implemented AES encryption for data security and managed file storage using AWS S3 & MinIO." },
-                            { title: "Production Deployments", desc: "Deployed and managed applications on Linux & Windows servers using Nginx and PM2. Handled production issues, debugging, and performance optimization across multiple banking environments." },
-                            { title: "Authentication Systems", desc: "Integrated LDAP (Active Directory) authentication with support for hybrid login, enabling seamless SSO experiences for enterprise banking clients." },
-                            { title: "Banking Client Support", desc: "Managed deployments and production support for major clients including PNB, SBI, BOI, Bank of Baroda, and CSB — ensuring high uptime for critical financial systems." },
-                            { title: "Dynamic Form Systems", desc: "Architected data-driven frontends enabling dynamic form rendering and validation without code changes — drastically reducing time-to-deploy for new bank onboarding." },
-                        ].map((item, i) => (
-                            <div key={i} style={{ display: "flex", gap: "1.5rem", marginBottom: "2rem" }}>
-                                <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                                    <div style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#00ff88", flexShrink: 0, marginTop: "6px", boxShadow: "0 0 8px #00ff88" }} />
-                                    {i < 4 && <div style={{ width: "1px", flex: 1, background: "linear-gradient(#00ff8844, transparent)", marginTop: "6px" }} />}
-                                </div>
-                                <div style={{ background: "#0a1628", border: "1px solid #1e3a5f", borderRadius: "10px", padding: "1.25rem 1.5rem", flex: 1 }}>
-                                    <h4 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#f0f4f8", marginBottom: "0.5rem" }}>{item.title}</h4>
-                                    <p style={{ color: "#718096", fontSize: "0.85rem", lineHeight: "1.7", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}>{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+export const Experience: React.FC = () => {
+  return (
+    <section id="experience" className="py-24 relative overflow-hidden bg-[#060b17]/70 border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="mb-16">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="font-mono text-xs text-[#00ff88] uppercase tracking-widest">
+              03. Career Timeline
+            </span>
+            <div className="h-[1px] w-12 bg-[#00ff88]/30" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white tracking-tight">
+            Work History & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#00e5ff]">Impact</span>
+          </h2>
+          <p className="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl font-light">
+            Proven track record designing scalable architectures and managing zero-downtime production deployments for high-volume banking institutions.
+          </p>
+        </div>
+
+        {/* 2-Column Layout: Left Sticky Profile/Education, Right Detailed Accomplishments */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Current Role & Education Cards */}
+          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+            {/* Azlogics Current Role Card */}
+            <div className="p-6 rounded-2xl bg-[#0a1020] border border-[#00ff88]/30 shadow-2xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00ff88]/10 blur-2xl pointer-events-none rounded-full" />
+              
+              <div className="flex items-center justify-between mb-3">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/40">
+                  CURRENT POSITION
+                </span>
+                <span className="text-xs font-mono text-slate-400">Sep 2022 – Present</span>
+              </div>
+
+              <h3 className="text-2xl font-extrabold font-heading text-white tracking-tight">
+                Full Stack Developer
+              </h3>
+
+              <div className="mt-1 flex items-center gap-2 text-xs font-mono text-[#00e5ff]">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Azlogics Pvt. Ltd</span>
+                <span className="text-slate-500">•</span>
+                <span className="text-slate-400">Nagpur, India</span>
+              </div>
+
+              <p className="mt-4 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                Directing architecture and full-stack development for enterprise multi-bank KYC portals, dynamic workflow engines, and tax reporting systems.
+              </p>
+
+              {/* Technologies chip cloud */}
+              <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                {["React.js", "Node.js", "Express.js", "Oracle PL/SQL", "AWS S3", "Nginx", "PM2"].map((t) => (
+                  <span
+                    key={t}
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/5"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-        </section>
-    )
-}
 
-export default Experience
+            {/* Education & Certification Cards */}
+            <div className="space-y-4">
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 mb-2">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#00e5ff]" />
+                  <span>EDUCATION</span>
+                </div>
+                <h4 className="text-sm font-bold text-white">Bachelor of Commerce (B.Com)</h4>
+                <p className="text-xs text-slate-400 mt-0.5">CMS College, Nagpur · RTMNU</p>
+                <div className="mt-2 text-[11px] font-mono text-slate-500">2019 – 2022</div>
+              </div>
+
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-white/10 transition-colors">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 mb-2">
+                  <Award className="w-3.5 h-3.5 text-[#00ff88]" />
+                  <span>CERTIFICATION</span>
+                </div>
+                <h4 className="text-sm font-bold text-white">Full Stack Web Development</h4>
+                <p className="text-xs text-slate-400 mt-0.5">Comprehensive React, Node.js & Database Engineering</p>
+                <div className="mt-2 text-[11px] font-mono text-slate-500">Certified 2022</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Detailed Architectural Accomplishments Timeline */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-mono text-xs text-[#00ff88] uppercase tracking-wider">
+                // Key Technical Accomplishments
+              </h3>
+              <span className="text-[11px] font-mono text-slate-400">Azlogics · 2022–Present</span>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Dynamic Form & Journey Engine",
+                  badge: "Frontend & Architecture",
+                  desc: "Architected a data-driven React form engine capable of dynamically configuring form inputs, regex validations, step orders, and file upload requirements directly from database schemas. Reduced the time required to onboard new banking entities from weeks to hours without code changes.",
+                  tech: ["React.js", "Redux Toolkit", "Dynamic Schemas", "TypeScript"],
+                },
+                {
+                  title: "Banking Security & Cryptography",
+                  badge: "Security & APIs",
+                  desc: "Engineered RESTful micro-endpoints in Node.js and Express with AES-256 symmetric encryption for customer PII documents. Implemented strict JWT token rotation, bcrypt hashing, and Role-Based Access Control (RBAC) across administrative and operator levels.",
+                  tech: ["Node.js", "Express", "AES-256", "JWT", "RBAC"],
+                },
+                {
+                  title: "Enterprise SSO (Active Directory & LDAP)",
+                  badge: "Authentication",
+                  desc: "Integrated corporate Active Directory and LDAP authentication schemes into banking platforms, allowing intranet banking officials to securely authenticate via corporate SSO with automated session expiration and audit logging.",
+                  tech: ["LDAP", "Active Directory", "Hybrid Login", "SSO"],
+                },
+                {
+                  title: "High-Volume Production Deployments & DevOps",
+                  badge: "DevOps & Infrastructure",
+                  desc: "Orchestrated and maintained production server environments on Linux (RHEL/Ubuntu) and Windows servers. Configured Nginx reverse proxy, SSL/TLS certificate automation, load balancing, and PM2 cluster management to ensure high uptime across multi-bank operations.",
+                  tech: ["Linux RHEL", "Nginx", "PM2 Cluster", "AWS S3", "MinIO"],
+                },
+                {
+                  title: "Core Banking Support for Tier-1 Financial Institutions",
+                  badge: "Client Operations",
+                  desc: "Provided production maintenance, patch deployments, and performance optimization for State Bank of India, Punjab National Bank, Bank of India, Bank of Baroda, and CSB Bank — safeguarding continuous operation during peak traffic hours.",
+                  tech: ["SBI", "PNB", "Bank of Baroda", "BOI", "CSB"],
+                },
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-xl bg-[#0a1020]/60 border border-white/5 hover:border-white/15 transition-all group"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h4 className="text-sm sm:text-base font-bold font-heading text-white group-hover:text-[#00ff88] transition-colors">
+                      {item.title}
+                    </h4>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[#00e5ff] border border-white/5">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed mb-3">
+                    {item.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/40 text-slate-400 border border-white/5"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Experience;

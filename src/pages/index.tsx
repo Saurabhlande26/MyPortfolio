@@ -1,68 +1,118 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useInView } from "../component/hooks/useInView";
 import { NAV_LINKS } from "../component/JSON";
 import Header from "../component/header";
 import Home from "./home";
+import About from "./about";
 import Skills from "./skills";
 import Experience from "./experience";
 import Project from "./project";
 import Contact from "./contact";
+import { ResumeModal } from "../component/ResumeModal";
+import { ScrollToTop } from "../component/ScrollToTop";
 
 export default function Portfolio() {
-    const [typedText, setTypedText] = useState("");
-    const [skillsRef, skillsInView] = useInView(0.1);
-    const [activeSection, setActiveSection] = useState("Home");
-    const [menuOpen, setMenuOpen] = useState(false);
+  const [skillsRef, skillsInView] = useInView(0.1);
+  const [activeSection, setActiveSection] = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
-    const fullText = "Full Stack Developer";
+  // Mouse spotlight coordinates
+  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
 
-    useEffect(() => {
-        let i = 0;
-        const iv = setInterval(() => {
-            setTypedText(fullText.slice(0, i + 1));
-            i++;
-            if (i === fullText.length) clearInterval(iv);
-        }, 80);
-        return () => clearInterval(iv);
-    }, []);
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const sections = NAV_LINKS.map((s) => document.getElementById(s.toLowerCase()));
-            const scrollY = window.scrollY + 120;
-            sections.forEach((sec) => {
-                if (sec && sec.offsetTop <= scrollY && sec.offsetTop + sec.offsetHeight > scrollY) {
-                    setActiveSection(sec.id.charAt(0).toUpperCase() + sec.id.slice(1));
-                }
-            });
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-    const scrollTo = (id: any) => {
-        document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-        setMenuOpen(false);
+  // ScrollSpy to sync active nav link
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = NAV_LINKS.map((s) => document.getElementById(s.toLowerCase()));
+      const scrollY = window.scrollY + 200;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const sec = sections[i];
+        if (sec && sec.offsetTop <= scrollY) {
+          setActiveSection(sec.id.charAt(0).toUpperCase() + sec.id.slice(1));
+          break;
+        }
+      }
     };
 
-    return (
-        <div style={{ background: "#060d1a", minHeight: "100vh", color: "#f0f4f8" }}>
-            {/* NAVBAR */}
-            <Header {...{ activeSection, setActiveSection, menuOpen, setMenuOpen }} />
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-            {/* HERO */}
-            <Home {...{ scrollTo, typedText }} />
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id.toLowerCase());
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+    setMenuOpen(false);
+  };
 
-            {/* SKILLS */}
-            <Skills {...{ skillsRef, skillsInView }} />
+  return (
+    <div className="relative min-h-screen bg-[#050811] text-[#f0f4f8] selection:bg-[#00ff88]/20 selection:text-[#00ff88] overflow-x-hidden">
+      {/* Interactive Cursor Spotlight Glow */}
+      <div
+        className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden lg:block"
+        style={{
+          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(0, 255, 136, 0.05), transparent 80%)`,
+        }}
+      />
 
-            {/* EXPERIENCE */}
-            <Experience />
+      {/* Background Subtle Grid Mesh */}
+      <div className="fixed inset-0 grid-mesh pointer-events-none opacity-40 z-0" />
 
-            {/* PROJECTS */}
-            <Project />
+      {/* Global Navbar */}
+      <Header
+        activeSection={activeSection}
+        setActiveSection={setActiveSection}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        scrollTo={scrollTo}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
-            {/* CONTACT */}
-            <Contact />
-        </div>
-    );
+      {/* Main Content Sections */}
+      <main className="relative z-10">
+        {/* HERO SECTION */}
+        <Home
+          scrollTo={scrollTo}
+          onOpenResume={() => setResumeOpen(true)}
+        />
+
+        {/* ABOUT & ARCHITECTURAL FOCUS SECTION */}
+        <About />
+
+        {/* TECHNICAL STACK & COMPETENCIES */}
+        <Skills
+          skillsRef={skillsRef}
+          skillsInView={skillsInView}
+        />
+
+        {/* WORK HISTORY & BANKING IMPACT */}
+        <Experience />
+
+        {/* FEATURED CASE STUDIES & PROJECTS */}
+        <Project scrollTo={scrollTo} />
+
+        {/* CONTACT & CONNECT */}
+        <Contact />
+      </main>
+
+      {/* Interactive Resume Preview Modal */}
+      <ResumeModal
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+      />
+
+      {/* Floating Back-To-Top Button with Scroll Progress */}
+      <ScrollToTop />
+    </div>
+  );
 }
