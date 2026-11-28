@@ -7,7 +7,7 @@ import {
     EDUCATION_AND_CERTS,
     BANKING_CLIENTS,
     STATS,
-} from '../src/component/JSON/index.ts';
+} from './portfolio-data.js';
 
 const MODEL = 'openai/gpt-oss-20b';
 const MAX_MESSAGE_LENGTH = 500;
